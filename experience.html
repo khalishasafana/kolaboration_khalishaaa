@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Experience</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --pink: #f4a7b9;
+      --pink-light: #fcd4df;
+      --dark: #0f1624;
+      --dark2: #162032;
+      --dark3: #1d2a40;
+      --white: #ffffff;
+      --accent: #e06c88;
+      --text-muted: #8da0b8;
+    }
+
+    body {
+      font-family: 'Lora', Georgia, serif;
+      background-color: var(--dark);
+      color: var(--white);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── NAV ── */
+    nav {
+      background-color: var(--dark2);
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.4);
+      border-bottom: 1px solid rgba(244,167,185,0.1);
+    }
+
+    .nav-brand {
+      color: var(--pink);
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+
+    /* Hamburger button */
+    .hamburger {
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      padding: 6px;
+      border-radius: 6px;
+      transition: background 0.2s;
+    }
+
+    .hamburger:hover { background: rgba(244,167,185,0.1); }
+
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2.5px;
+      background: var(--pink);
+      border-radius: 2px;
+      transition: transform 0.35s ease, opacity 0.25s ease;
+      transform-origin: center;
+    }
+
+    /* Animated X when open */
+    .hamburger.open span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
+
+    /* Dropdown menu */
+    .nav-menu {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      width: 100%;
+      background-color: var(--dark3);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      max-height: 0;
+      transition: max-height 0.4s ease, box-shadow 0.3s;
+      box-shadow: none;
+    }
+
+    .nav-menu.open {
+      max-height: 320px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+    }
+
+    .nav-menu a {
+      color: var(--pink-light);
+      text-decoration: none;
+      font-family: 'Lora', serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      padding: 0.9rem 1.8rem;
+      border-bottom: 1px solid rgba(244,167,185,0.08);
+      transition: background 0.2s, color 0.2s, padding-left 0.2s;
+    }
+
+    .nav-menu a:last-child { border-bottom: none; }
+
+    .nav-menu a:hover {
+      background: rgba(244,167,185,0.08);
+      color: var(--pink);
+      padding-left: 2.3rem;
+    }
+
+    /* ── MAIN CARD ── */
+    main {
+      flex: 1;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 3rem 1.5rem 4rem;
+    }
+
+    .card {
+      background: var(--dark2);
+      border-radius: 16px;
+      max-width: 680px;
+      width: 100%;
+      padding: 3rem 2.8rem;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.3);
+      border: 1px solid rgba(244,167,185,0.15);
+      animation: fadeUp 0.6s ease both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: var(--pink);
+      text-align: center;
+      margin-bottom: 1.8rem;
+      line-height: 1.25;
+      position: relative;
+    }
+
+    h1::after {
+      content: '';
+      display: block;
+      width: 60px;
+      height: 3px;
+      background: var(--accent);
+      border-radius: 2px;
+      margin: 0.7rem auto 0;
+    }
+
+    .card p {
+      font-size: 0.97rem;
+      line-height: 1.85;
+      text-align: center;
+      color: var(--text-muted);
+      margin-bottom: 1.4rem;
+    }
+
+    .card p:last-child { margin-bottom: 0; }
+
+    /* ── FOOTER ── */
+    footer {
+      background-color: var(--dark2);
+      color: var(--text-muted);
+      text-align: center;
+      padding: 1.2rem 1rem;
+      font-size: 0.82rem;
+      letter-spacing: 0.03em;
+      border-top: 1px solid rgba(244,167,185,0.1);
+    }
+
+    @media (max-width: 480px) {
+      .card { padding: 2rem 1.4rem; }
+      h1 { font-size: 1.5rem; }
+    }
+
+    /* ── MODAL ── */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.65);
+      backdrop-filter: blur(4px);
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    .modal-overlay.show { opacity: 1; pointer-events: all; }
+    .modal {
+      background: var(--dark2);
+      border: 1px solid rgba(244,167,185,0.2);
+      border-radius: 18px;
+      padding: 2.2rem 2rem;
+      max-width: 340px;
+      width: 90%;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+      transform: translateY(20px) scale(0.97);
+      transition: transform 0.3s ease;
+    }
+    .modal-overlay.show .modal { transform: translateY(0) scale(1); }
+    .modal-icon { font-size: 2.4rem; margin-bottom: 0.8rem; }
+    .modal h2 {
+      font-family: 'Playfair Display', serif;
+      color: var(--pink);
+      font-size: 1.3rem;
+      margin-bottom: 0.6rem;
+    }
+    .modal p {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      line-height: 1.6;
+      margin-bottom: 1.6rem;
+    }
+
+    .modal-btn-row { display: flex; gap: 0.8rem; }
+    .btn-cancel {
+      flex: 1; padding: 0.65rem; border-radius: 8px;
+      border: 1px solid rgba(244,167,185,0.2);
+      background: transparent; color: var(--text-muted);
+      font-family: 'Lora', serif; font-size: 0.88rem; cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+    .btn-cancel:hover { background: rgba(244,167,185,0.07); color: var(--pink-light); }
+    .btn-go {
+      flex: 1; padding: 0.65rem; border-radius: 8px;
+      border: none; background: var(--accent); color: var(--white);
+      font-family: 'Lora', serif; font-size: 0.88rem; font-weight: 700;
+      cursor: pointer; transition: background 0.2s, transform 0.15s;
+    }
+    .btn-go:hover { background: #c9566f; transform: scale(1.03); }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-brand">khaliss</div>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <div class="nav-menu" id="navMenu">
+      <a href="#">Home</a>
+      <a href="#">About Me</a>
+      <a href="#">Experience</a>
+      <a href="#">Skills</a>
+      <a href="#">Pojects</a>
+      <a href="#">Contact</a>
+    </div>
+  </nav>
+
+  <main>
+    <div class="card">
+      <h1>My First Experience Creating a Website and Designing with Figma</h1>
+
+      <p>I had my first experience creating a website and designing a user interface using Figma. At first, I felt confused because I had never used design and coding tools before. However, I was also excited to learn something new.</p>
+
+      <p>  I started by learning how to use Figma to design the layout of a simple website. I chose soft colors, added images, and arranged the text carefully. Even though my first design was not perfect, I felt proud because I made it by myself.</p>
+
+      <p>After finishing the design, I continued by creating the website using HTML and CSS. I learned how to make a navigation bar, add images, and organize the layout. Sometimes I made mistakes in the code, and the website looked messy, but I kept trying until it worked properly.</p>
+
+      <p>From this experience, I learned that creating a website requires patience, creativity, and practice. It was a valuable experience because it helped me improve my skills in both design and coding. Since then, I have become more interested in web development and UI/UX design.</p>
+    </div>
+  </main>
+
+  <footer>
+    <div>©2025 JUDUL WEB. All rights reserved</div>
+    <div style="margin-top:0.6rem">
+      <button onclick="document.getElementById('modalOverlay').classList.add('show')"
+        style="background:none;border:1px solid rgba(244,167,185,0.3);color:var(--pink);
+               padding:0.4rem 1.1rem;border-radius:20px;cursor:pointer;font-family:'Lora',serif;
+               font-size:0.8rem;letter-spacing:0.04em;transition:background 0.2s;"
+        onmouseover="this.style.background='rgba(244,167,185,0.1)'"
+        onmouseout="this.style.background='none'">
+        ← Kembali ke Website
+      </button>
+    </div>
+  </footer>
+
+  <!-- MODAL -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <div class="modal-icon"></div>
+      <h2>Kembali ke Website?</h2>
+      <p>Apakah kamu ingin kembali ke halaman utama website?</p>
+      <div class="modal-btn-row">
+        <button class="btn-cancel" id="btnCancel">Batal</button>
+        <button class="btn-go" id="btnGo">Kembali →</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const hamburger = document.getElementById('hamburger');
+    const navMenu = document.getElementById('navMenu');
+
+    hamburger.addEventListener('click', () => {
+      const isOpen = navMenu.classList.toggle('open');
+      hamburger.classList.toggle('open', isOpen);
+      hamburger.setAttribute('aria-expanded', isOpen);
+    });
+
+    // Close menu when a link is clicked
+    navMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navMenu.classList.remove('open');
+        hamburger.classList.remove('open');
+        hamburger.setAttribute('aria-expanded', false);
+      });
+    });
+
+    // Close menu when clicking outside
+    document.addEventListener('click', (e) => {
+      if (!hamburger.contains(e.target) && !navMenu.contains(e.target)) {
+        navMenu.classList.remove('open');
+        hamburger.classList.remove('open');
+        hamburger.setAttribute('aria-expanded', false);
+      }
+    });
+
+    // Modal
+    const modalOverlay = document.getElementById('modalOverlay');
+    const btnCancel = document.getElementById('btnCancel');
+    const btnGo = document.getElementById('btnGo');
+
+    btnCancel.addEventListener('click', () => modalOverlay.classList.remove('show'));
+    modalOverlay.addEventListener('click', (e) => {
+      if (e.target === modalOverlay) modalOverlay.classList.remove('show');
+    });
+    btnGo.addEventListener('click', () => history.back());
+  </script>
+</body>
+</html>
